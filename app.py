@@ -672,4 +672,9 @@ demo = gr.ChatInterface(
 )
 
 
-demo.launch(inbrowser=True)
+# Launch configuration for Render deployment
+demo.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.getenv("PORT", 7860)),
+    share=False
+)
