@@ -12,7 +12,6 @@ import uuid
 import chromadb
 from pprint import pprint
 
-from IPython.display import display, Markdown
 import json
 from datetime import datetime
 import requests
