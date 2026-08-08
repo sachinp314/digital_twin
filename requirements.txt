@@ -3,3 +3,4 @@ gradio
 chromadb
 requests
 python-dotenv
+pytest
