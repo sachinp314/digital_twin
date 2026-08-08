@@ -132,6 +132,44 @@ The app will automatically:
 python app.py
 ```
 
+---
+
+## 🔁 CI/CD and Deployment
+
+This repository uses a two-branch promotion flow with automated tests before deployment.
+
+### Branch Flow
+1. Feature work goes to a feature branch.
+2. Feature branch merges into `non-prod` (staging).
+3. After staging validation, `non-prod` merges into `main` (production).
+
+### GitHub Actions
+The workflow at `.github/workflows/test.yml` runs on:
+- Push to `main` or `non-prod`
+- Pull requests targeting `main` or `non-prod`
+
+It performs:
+1. Python setup (3.11)
+2. Dependency install from `requirements.txt`
+3. `pytest test_app.py -v --tb=short`
+
+Current tests include:
+- Chunking behavior (`chunk_func`)
+- Utility tools (`dice_roll`, `get_datetime`)
+- Notification tool (`send_notif`)
+- Tool routing (`handle_tool_call`) including edge cases
+
+### Render Deployment Mode
+Render is configured through the Render Dashboard.
+
+Recommended services:
+- Production service tracking `main` (publically available)
+- Staging service tracking `non-prod` (not public)
+
+For both services, use auto-deploy mode:
+- "After CI Checks Pass"
+
+
 
 ## 🗂️ Project Structure
 
