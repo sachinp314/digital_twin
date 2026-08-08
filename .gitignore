@@ -219,3 +219,7 @@ __marimo__/
 
 #chromdb
 knowledge_base/
+
+# deployment files are for local reference and should not be tracked in git
+DEPLOYMENT.md
+render.yaml
